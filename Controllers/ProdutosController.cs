@@ -46,8 +46,20 @@ public class ProdutosController : ControllerBase{
         var existe = await _context.Produtos.FindAsync(id);
         if (existe is null) return NotFound(); // Erro 404 - Não encontrado
 
-        _context.Entry(produto).State = EntityState.Modified; 
+        _context.Entry(produto).State = EntityState.Modified;
 
+        await _context.SaveChangesAsync();
+
+        return NoContent(); // Erro 204 - Sem conteúdo, mas a requisição foi bem sucedida
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<ActionResult> DeleteAsync(int id)
+    {
+        var Produto = await _context.Produtos.FindAsync(id);
+        if (Produto is null) return NotFound(); // Erro 404 - Não encontrado
+
+        _context.Produtos.Remove(Produto);
         await _context.SaveChangesAsync();
 
         return NoContent(); // Erro 204 - Sem conteúdo, mas a requisição foi bem sucedida
